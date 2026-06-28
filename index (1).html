@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAMILEARNING - Learning Management System Madrasah</title>
+
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- AOS Animation -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<style>
+:root{
+  --primary:#006633;
+  --primary-dark:#004d26;
+  --secondary:#009966;
+  --accent:#D4AF37;
+  --bg:#F5F7F8;
+  --text:#1d2b22;
+  --card-bg:#ffffff;
+  --navbar-bg:#ffffff;
+  --border-color:rgba(0,102,51,0.12);
+  --shadow:0 8px 24px rgba(0,51,25,0.08);
+  --radius:16px;
+  --transition:.3s ease;
+}
+[data-theme="dark"]{
+  --bg:#0e1611;
+  --text:#eef3ef;
+  --card-bg:#16201a;
+  --navbar-bg:#0e1611;
+  --border-color:rgba(255,255,255,0.08);
+  --shadow:0 8px 24px rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background var(--transition), color var(--transition);
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,h5{font-family:'Poppins',sans-serif;font-weight:700;}
+a{text-decoration:none;}
+.text-primary-km{color:var(--primary)!important;}
+.bg-primary-km{background:var(--primary)!important;}
+.btn-km-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border:none;color:#fff;font-weight:600;padding:.7rem 1.6rem;border-radius:50px;
+  transition:var(--transition);box-shadow:0 6px 16px rgba(0,102,51,.25);
+}
+.btn-km-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,102,51,.35);color:#fff;}
+.btn-km-outline{
+  border:2px solid var(--primary);color:var(--primary);font-weight:600;padding:.65rem 1.5rem;border-radius:50px;background:transparent;
+  transition:var(--transition);
+}
+.btn-km-outline:hover{background:var(--primary);color:#fff;}
+.btn-km-accent{
+  background:var(--accent);color:#3a2c00;font-weight:600;border:none;border-radius:50px;padding:.6rem 1.4rem;
+  transition:var(--transition);
+}
+.btn-km-accent:hover{transform:translateY(-2px);color:#3a2c00;}
+
+/* NAVBAR */
+.navbar-km{
+  background:var(--navbar-bg);
+  box-shadow:0 2px 14px rgba(0,0,0,.06);
+  transition:background var(--transition);
+}
+.navbar-brand-km{font-weight:800;color:var(--primary)!important;letter-spacing:.5px;}
+.navbar-brand-km i{color:var(--accent);}
+.nav-link-km{color:var(--text)!important;font-weight:500;margin:0 .35rem;position:relative;}
+.nav-link-km::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);
+  transition:width var(--transition);
+}
+.nav-link-km:hover::after,.nav-link-km.active::after{width:100%;}
+
+/* HERO */
+.hero-section{
+  position:relative;padding:140px 0 90px;
+  background:radial-gradient(circle at 80% 20%, rgba(0,153,102,.12), transparent 50%),
+             radial-gradient(circle at 10% 80%, rgba(212,175,55,.10), transparent 45%);
+  overflow:hidden;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,102,51,.08);
+  color:var(--primary);padding:.4rem 1rem;border-radius:50px;font-size:.85rem;font-weight:600;
+}
+.hero-title{font-size:3.2rem;font-weight:800;line-height:1.1;}
+.hero-title span{color:var(--primary);position:relative;}
+.hero-sub{font-size:1.25rem;color:var(--text);opacity:.8;font-weight:500;}
+.hero-illustration{position:relative;}
+.float-shape{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:floaty 6s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* CARDS */
+.card-km{
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius);
+  transition:transform var(--transition), box-shadow var(--transition), background var(--transition);
+  box-shadow:var(--shadow);
+}
+.card-km:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(0,51,25,.14);}
+.stat-card{padding:1.6rem;text-align:center;}
+.stat-icon{
+  width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:1.5rem;margin:0 auto 1rem;
+}
+.stat-number{font-size:2rem;font-weight:800;color:var(--primary);}
+.stat-label{color:var(--text);opacity:.7;font-weight:500;}
+
+.menu-card{padding:1.8rem 1.2rem;text-align:center;cursor:pointer;}
+.menu-icon{
+  width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,102,51,.08);color:var(--primary);font-size:1.8rem;margin:0 auto 1rem;
+  transition:var(--transition);
+}
+.menu-card:hover .menu-icon{background:var(--primary);color:#fff;transform:rotate(8deg) scale(1.05);}
+
+.materi-card img{height:170px;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0;}
+.materi-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#3a2c00;font-weight:600;font-size:.75rem;padding:.3rem .7rem;border-radius:50px;}
+
+.video-thumb{position:relative;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;}
+.video-thumb iframe{width:100%;height:200px;border:0;display:block;}
+
+.testimoni-card{padding:2.2rem;text-align:center;max-width:680px;margin:0 auto;}
+.testimoni-avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);}
+
+/* SECTIONS */
+.section-title{font-weight:800;font-size:2.1rem;}
+.section-eyebrow{
+  color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;
+}
+section{padding:80px 0;}
+
+/* SIDEBAR / OFFCANVAS DASHBOARD */
+.sidebar-km{
+  width:260px;min-height:100vh;background:var(--card-bg);border-right:1px solid var(--border-color);
+  position:fixed;top:0;left:0;padding-top:90px;z-index:1020;transition:background var(--transition);
+}
+.sidebar-km .nav-link{color:var(--text);font-weight:500;padding:.75rem 1.5rem;border-radius:10px;margin:.2rem .8rem;}
+.sidebar-km .nav-link.active,.sidebar-km .nav-link:hover{background:var(--primary);color:#fff!important;}
+.dashboard-wrapper{display:none;}
+.dashboard-content{margin-left:260px;padding:100px 30px 50px;min-height:100vh;}
+@media(max-width:991px){
+  .dashboard-content{margin-left:0;padding:100px 16px 50px;}
+}
+
+/* FOOTER */
+.footer-km{background:#04321d;color:#dfe9e3;padding:60px 0 20px;}
+.footer-km a{color:#cfe6da;}
+.footer-km a:hover{color:var(--accent);}
+.social-icon{
+  width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;
+  align-items:center;justify-content:center;color:#fff;transition:var(--transition);
+}
+.social-icon:hover{background:var(--accent);color:#3a2c00;}
+
+/* SCROLL TOP */
+#scrollTopBtn{
+  position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;background:var(--primary);
+  color:#fff;border:none;display:none;align-items:center;justify-content:center;font-size:1.2rem;z-index:1100;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);transition:var(--transition);
+}
+#scrollTopBtn:hover{background:var(--accent);color:#3a2c00;}
+
+/* LOADING SCREEN */
+#loadingScreen{
+  position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;transition:opacity .5s ease;
+}
+.spinner-km{
+  width:60px;height:60px;border:5px solid rgba(0,102,51,.15);border-top-color:var(--primary);
+  border-radius:50%;animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* DARK MODE TOGGLE */
+.theme-toggle{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--border-color);background:var(--card-bg);
+  display:flex;align-items:center;justify-content:center;color:var(--primary);cursor:pointer;transition:var(--transition);
+}
+.theme-toggle:hover{background:var(--primary);color:#fff;}
+
+.modal-content-km{border-radius:var(--radius);border:none;}
+.nav-pills-km .nav-link{border-radius:50px;font-weight:600;color:var(--text);}
+.nav-pills-km .nav-link.active{background:var(--primary);}
+
+.role-card{cursor:pointer;border-radius:var(--radius);padding:1.4rem;text-align:center;border:2px solid var(--border-color);transition:var(--transition);}
+.role-card:hover,.role-card.active-role{border-color:var(--primary);background:rgba(0,102,51,.05);}
+.role-card i{font-size:2rem;color:var(--primary);}
+
+::selection{background:var(--accent);color:#3a2c00;}
+.smooth{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}
+}
+</style>
+</head>
+<body class="smooth">
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+  <div class="spinner-km"></div>
+  <div class="fw-semibold text-primary-km">KAMILEARNING</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-km fixed-top py-3">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-km fs-4" href="#home"><i class="bi bi-mortarboard-fill me-2"></i>KAMILEARNING</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse d-none d-lg-flex">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link nav-link-km active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-km" href="#materi">Materi</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-km" href="#lkpd">LKPD</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-km" href="#asesmen">Asesmen</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-km" href="#video">Video</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-km" href="#tentang">Tentang</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" id="themeToggleBtn" title="Dark Mode"><i class="bi bi-moon-stars-fill"></i></button>
+        <button class="btn btn-km-primary" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-box-arrow-in-right me-1"></i>Login</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- OFFCANVAS MOBILE NAV -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav">
+  <div class="offcanvas-header">
+    <h5 class="navbar-brand-km mb-0"><i class="bi bi-mortarboard-fill me-2"></i>KAMILEARNING</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="nav flex-column gap-2">
+      <li><a class="nav-link nav-link-km" href="#home" data-bs-dismiss="offcanvas">Home</a></li>
+      <li><a class="nav-link nav-link-km" href="#materi" data-bs-dismiss="offcanvas">Materi</a></li>
+      <li><a class="nav-link nav-link-km" href="#lkpd" data-bs-dismiss="offcanvas">LKPD</a></li>
+      <li><a class="nav-link nav-link-km" href="#asesmen" data-bs-dismiss="offcanvas">Asesmen</a></li>
+      <li><a class="nav-link nav-link-km" href="#video" data-bs-dismiss="offcanvas">Video</a></li>
+      <li><a class="nav-link nav-link-km" href="#tentang" data-bs-dismiss="offcanvas">Tentang</a></li>
+    </ul>
+    <hr>
+    <div class="d-flex gap-2">
+      <button class="theme-toggle" onclick="toggleTheme()"><i class="bi bi-moon-stars-fill"></i></button>
+      <button class="btn btn-km-primary flex-grow-1" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="offcanvas">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PUBLIC SITE -->
+<div id="publicSite">
+
+  <!-- HERO -->
+  <section class="hero-section" id="home">
+    <div class="float-shape" style="width:120px;height:120px;background:var(--secondary);top:60px;left:-30px;"></div>
+    <div class="float-shape" style="width:80px;height:80px;background:var(--accent);bottom:40px;right:10%;animation-delay:1s;"></div>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <span class="hero-badge"><i class="bi bi-stars"></i> LMS Madrasah Terpercaya</span>
+          <h1 class="hero-title mt-3">Belajar Lebih Mudah di <span>KAMILEARNING</span></h1>
+          <p class="hero-sub mt-3">Learning Management System Madrasah — terintegrasi Materi, LKPD, Asesmen, dan Video Pembelajaran dalam satu platform.</p>
+          <div class="d-flex gap-3 mt-4 flex-wrap">
+            <a href="#materi" class="btn btn-km-primary">Mulai Belajar <i class="bi bi-arrow-right ms-1"></i></a>
+            <button class="btn btn-km-outline" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+          </div>
+          <div class="d-flex gap-4 mt-5">
+            <div><h4 class="text-primary-km mb-0">350+</h4><small class="opacity-75">Siswa Aktif</small></div>
+            <div><h4 class="text-primary-km mb-0">120+</h4><small class="opacity-75">Materi</small></div>
+            <div><h4 class="text-primary-km mb-0">45+</h4><small class="opacity-75">Asesmen</small></div>
+          </div>
+        </div>
+        <div class="col-lg-6 hero-illustration" data-aos="fade-left">
+          <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+            <ellipse cx="250" cy="380" rx="200" ry="20" fill="#006633" opacity="0.08"/>
+            <rect x="90" y="110" width="320" height="220" rx="20" fill="#009966" opacity="0.12"/>
+            <rect x="120" y="140" width="260" height="160" rx="14" fill="#ffffff"/>
+            <rect x="140" y="165" width="120" height="14" rx="7" fill="#006633"/>
+            <rect x="140" y="195" width="180" height="10" rx="5" fill="#D4AF37"/>
+            <rect x="140" y="215" width="160" height="10" rx="5" fill="#cfe6da"/>
+            <rect x="140" y="235" width="190" height="10" rx="5" fill="#cfe6da"/>
+            <circle cx="330" cy="270" r="26" fill="#D4AF37"/>
+            <path d="M318 270 l8 8 l16 -18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="380" cy="90" r="34" fill="#006633"/>
+            <path d="M363 90 a17 10 0 1 0 34 0 a17 10 0 1 0 -34 0" fill="#fff" opacity="0.9"/>
+            <rect x="360" y="92" width="40" height="4" fill="#D4AF37"/>
+            <circle cx="80" cy="80" r="20" fill="#D4AF37" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section id="dashboard-preview">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-eyebrow">Statistik Platform</span>
+        <h2 class="section-title mt-2">Dashboard dalam Angka</h2>
+      </div>
+      <div class="row g-4 mb-5">
+        <div class="col-6 col-lg-2_4 col-md-4 col-lg" data-aos="fade-up">
+          <div class="card-km stat-card"><div class="stat-icon"><i class="bi bi-journal-text"></i></div><div class="stat-number">120</div><div class="stat-label">Materi</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg" data-aos="fade-up" data-aos-delay="50">
+          <div class="card-km stat-card"><div class="stat-icon"><i class="bi bi-file-earmark-text"></i></div><div class="stat-number">80</div><div class="stat-label">LKPD</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-km stat-card"><div class="stat-icon"><i class="bi bi-clipboard-check"></i></div><div class="stat-number">45</div><div class="stat-label">Asesmen</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg" data-aos="fade-up" data-aos-delay="150">
+          <div class="card-km stat-card"><div class="stat-icon"><i class="bi bi-play-btn"></i></div><div class="stat-number">60</div><div class="stat-label">Video</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg" data-aos="fade-up" data-aos-delay="200">
+          <div class="card-km stat-card"><div class="stat-icon"><i class="bi bi-people"></i></div><div class="stat-number">350</div><div class="stat-label">Siswa</div></div>
+        </div>
+      </div>
+      <div class="card-km p-4" data-aos="fade-up">
+        <h5 class="mb-3">Aktivitas Belajar Mingguan</h5>
+        <canvas id="weeklyChart" height="90"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="bg-body-tertiary" style="background:rgba(0,102,51,.03);" id="menu">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-eyebrow">Navigasi Cepat</span>
+        <h2 class="section-title mt-2">Menu Utama</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in">
+          <div class="card-km menu-card" onclick="menuClick('Dashboard')"><div class="menu-icon"><i class="bi bi-grid-1x2-fill"></i></div><div class="fw-semibold">Dashboard</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+          <div class="card-km menu-card" onclick="menuClick('Materi Ajar')"><div class="menu-icon"><i class="bi bi-journal-bookmark-fill"></i></div><div class="fw-semibold">Materi Ajar</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card-km menu-card" onclick="menuClick('LKPD')"><div class="menu-icon"><i class="bi bi-file-earmark-ruled-fill"></i></div><div class="fw-semibold">LKPD</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+          <div class="card-km menu-card" onclick="menuClick('Asesmen')"><div class="menu-icon"><i class="bi bi-clipboard2-check-fill"></i></div><div class="fw-semibold">Asesmen</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in">
+          <div class="card-km menu-card" onclick="menuClick('Video Tutorial')"><div class="menu-icon"><i class="bi bi-camera-reels-fill"></i></div><div class="fw-semibold">Video Tutorial</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+          <div class="card-km menu-card" onclick="menuClick('Jurnal Mengajar')"><div class="menu-icon"><i class="bi bi-journal-richtext"></i></div><div class="fw-semibold">Jurnal Mengajar</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card-km menu-card" onclick="menuClick('Tentang')"><div class="menu-icon"><i class="bi bi-info-circle-fill"></i></div><div class="fw-semibold">Tentang</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERI TERBARU -->
+  <section id="materi">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-eyebrow">Update Terkini</span>
+        <h2 class="section-title mt-2">Materi Terbaru</h2>
+      </div>
+      <div class="row g-4" id="materiContainer"></div>
+    </div>
+  </section>
+
+  <!-- VIDEO TUTORIAL -->
+  <section id="video" style="background:rgba(0,102,51,.03);">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-eyebrow">Belajar Visual</span>
+        <h2 class="section-title mt-2">Video Tutorial</h2>
+      </div>
+      <div class="row g-4" id="videoContainer"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section id="testimoni">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-eyebrow">Apa Kata Mereka</span>
+        <h2 class="section-title mt-2">Testimoni</h2>
+      </div>
+      <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="card-km testimoni-card">
+              <img src="https://i.pravatar.cc/100?img=12" class="testimoni-avatar mb-3" alt="avatar">
+              <p class="fst-italic">"KAMILEARNING memudahkan saya memantau tugas LKPD siswa kapan saja, bahkan dari ponsel."</p>
+              <h6 class="fw-bold mb-0">Ust. Ahmad Fauzi</h6><small class="opacity-75">Guru Fikih, MTsN 11 Banyuwangi</small>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="card-km testimoni-card">
+              <img src="https://i.pravatar.cc/100?img=47" class="testimoni-avatar mb-3" alt="avatar">
+              <p class="fst-italic">"Tampilannya rapi dan mudah dipahami siswa, video pembelajarannya sangat membantu."</p>
+              <h6 class="fw-bold mb-0">Nur Aini</h6><small class="opacity-75">Siswa Kelas VIII</small>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="card-km testimoni-card">
+              <img src="https://i.pravatar.cc/100?img=33" class="testimoni-avatar mb-3" alt="avatar">
+              <p class="fst-italic">"Sebagai admin, mengelola data materi dan asesmen jadi jauh lebih efisien."</p>
+              <h6 class="fw-bold mb-0">Siti Maryam</h6><small class="opacity-75">Admin Madrasah</small>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testiCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" style="filter:invert(1) grayscale(1) brightness(0.4);"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testiCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" style="filter:invert(1) grayscale(1) brightness(0.4);"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" style="background:rgba(0,102,51,.03);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 text-center" data-aos="fade-right">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mx-auto" style="width:140px;height:140px;background:linear-gradient(135deg,var(--primary),var(--secondary));">
+            <i class="bi bi-mortarboard-fill text-white" style="font-size:3.5rem;"></i>
+          </div>
+          <h3 class="mt-3 text-primary-km">KAMILEARNING</h3>
+          <span class="badge rounded-pill" style="background:var(--accent);color:#3a2c00;">Versi 1.0.0</span>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+          <span class="section-eyebrow">Tentang Kami</span>
+          <h2 class="section-title mt-2 mb-3">Platform Belajar Madrasah Modern</h2>
+          <p class="opacity-75">KAMILEARNING adalah Learning Management System yang dirancang khusus untuk kebutuhan madrasah, menggabungkan materi ajar, LKPD, asesmen, dan video pembelajaran dalam satu ekosistem digital yang mudah digunakan oleh Admin, Guru, dan Siswa.</p>
+          <ul class="list-unstyled mt-4">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-km me-2"></i>Developer: M. Kamiluddin, S.Pd.</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-km me-2"></i>Instansi: MTsN 11 Banyuwangi</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-km me-2"></i>Versi: 1.0.0 (Frontend Prototype)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- END PUBLIC SITE -->
+
+<!-- DASHBOARD WRAPPER (Admin/Guru/Siswa) -->
+<div class="dashboard-wrapper" id="dashboardWrapper">
+  <div class="sidebar-km offcanvas-lg offcanvas-start" tabindex="-1" id="sidebarOffcanvas">
+    <div class="offcanvas-header d-lg-none">
+      <h6 class="navbar-brand-km mb-0">KAMILEARNING</h6>
+      <button class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas"></button>
+    </div>
+    <ul class="nav flex-column" id="sidebarMenu"></ul>
+    <div class="px-4 mt-4">
+      <button class="btn btn-km-outline w-100" onclick="logoutUser()"><i class="bi bi-box-arrow-left me-1"></i>Logout</button>
+    </div>
+  </div>
+  <div class="dashboard-content">
+    <div class="d-flex justify-content-between align-items-center mb-4 d-lg-none">
+      <button class="btn btn-km-outline" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas"><i class="bi bi-list"></i> Menu</button>
+    </div>
+    <div id="dashboardBody"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-content-km">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold text-primary-km"><i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke KAMILEARNING</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-2 mb-4">
+          <div class="col-4"><div class="role-card active-role" data-role="admin" onclick="selectRole('admin')"><i class="bi bi-shield-lock-fill"></i><div class="small fw-semibold mt-1">Admin</div></div></div>
+          <div class="col-4"><div class="role-card" data-role="guru" onclick="selectRole('guru')"><i class="bi bi-person-workspace"></i><div class="small fw-semibold mt-1">Guru</div></div></div>
+          <div class="col-4"><div class="role-card" data-role="siswa" onclick="selectRole('siswa')"><i class="bi bi-backpack4-fill"></i><div class="small fw-semibold mt-1">Siswa</div></div></div>
+        </div>
+
+        <form id="formAdminGuru">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <input type="text" class="form-control" id="usernameInput" placeholder="Masukkan username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Password</label>
+            <input type="password" class="form-control" id="passwordInput" placeholder="Masukkan password">
+          </div>
+        </form>
+
+        <form id="formSiswa" class="d-none">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nama</label>
+            <input type="text" class="form-control" id="namaSiswaInput" placeholder="Masukkan nama lengkap">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Kelas</label>
+            <select class="form-select" id="kelasSiswaInput">
+              <option>VII A</option><option>VII B</option><option>VIII A</option><option>VIII B</option><option>IX A</option><option>IX B</option>
+            </select>
+          </div>
+        </form>
+
+        <button class="btn btn-km-primary w-100" onclick="handleLogin()"><i class="bi bi-box-arrow-in-right me-1"></i>Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-km">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h5 class="text-white"><i class="bi bi-mortarboard-fill me-2" style="color:var(--accent);"></i>KAMILEARNING</h5>
+        <p class="opacity-75 mt-3">Learning Management System Madrasah — mendukung proses belajar mengajar yang modern, terintegrasi, dan mudah diakses.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="text-white mb-3">Navigasi</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#home">Home</a></li>
+          <li class="mb-2"><a href="#materi">Materi</a></li>
+          <li class="mb-2"><a href="#video">Video</a></li>
+          <li class="mb-2"><a href="#tentang">Tentang</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-6">
+        <h6 class="text-white mb-3">Kontak</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-envelope-fill me-2"></i>info@kamilearning.id</li>
+          <li class="mb-2"><i class="bi bi-whatsapp me-2"></i>+62 812-3456-7890</li>
+          <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i>Banyuwangi, Jawa Timur</li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="text-white mb-3">Madrasah</h6>
+        <p class="opacity-75 mb-0">MTsN 11 Banyuwangi<br>Kementerian Agama RI</p>
+      </div>
+    </div>
+    <hr class="border-light opacity-25 mt-4">
+    <p class="text-center opacity-75 mb-0 small">&copy; 2026 KAMILEARNING. Seluruh hak cipta dilindungi.</p>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+<script>
+/* ================= LOADING SCREEN ================= */
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    const ls = document.getElementById('loadingScreen');
+    ls.style.opacity = '0';
+    setTimeout(()=> ls.style.display='none', 500);
+  }, 600);
+});
+
+/* ================= AOS INIT ================= */
+AOS.init({ duration: 700, once: true, offset: 80 });
+
+/* ================= SCROLL TO TOP ================= */
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', function(){
+  scrollTopBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+});
+scrollTopBtn.addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ================= DARK MODE ================= */
+function toggleTheme(){
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelectorAll('.theme-toggle i').forEach(i=>{
+    i.className = isDark ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+  });
+}
+document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+/* ================= DUMMY DATA: MATERI ================= */
+const materiData = [
+  {judul:'Tata Cara Wudhu dan Tayamum', mapel:'Fikih', img:'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=400&q=60'},
+  {judul:'Asmaul Husna: Al-Karim & Al-Mu\'min', mapel:'Akidah Akhlak', img:'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=400&q=60'},
+  {judul:'Dakwah Nabi di Periode Mekkah', mapel:'SKI', img:'https://images.unsplash.com/photo-1564121211835-e88c852648ab?w=400&q=60'},
+  {judul:'Hukum Jual Beli dalam Islam', mapel:'Fikih', img:'https://images.unsplash.com/photo-1466442929976-97f336a657be?w=400&q=60'},
+  {judul:'Akhlak Terpuji: Jujur & Amanah', mapel:'Akidah Akhlak', img:'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&q=60'},
+  {judul:'Sejarah Khulafaur Rasyidin', mapel:'SKI', img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&q=60'}
+];
+const materiContainer = document.getElementById('materiContainer');
+materiData.forEach((m,i)=>{
+  materiContainer.insertAdjacentHTML('beforeend', `
+    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${(i%3)*50}">
+      <div class="card-km materi-card h-100 position-relative overflow-hidden">
+        <span class="materi-badge">${m.mapel}</span>
+        <img src="${m.img}" alt="${m.judul}">
+        <div class="p-3">
+          <h6 class="fw-bold">${m.judul}</h6>
+          <button class="btn btn-km-outline btn-sm mt-2" onclick="featureAlert('Detail Materi')">Detail <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>`);
+});
+
+/* ================= DUMMY DATA: VIDEO ================= */
+const videoData = [
+  {judul:'Cara Berwudhu yang Benar', yt:'dQw4w9WgXcQ'},
+  {judul:'Kisah Nabi Muhammad SAW', yt:'dQw4w9WgXcQ'},
+  {judul:'Akhlak Mulia Sehari-hari', yt:'dQw4w9WgXcQ'}
+];
+const videoContainer = document.getElementById('videoContainer');
+videoData.forEach((v,i)=>{
+  videoContainer.insertAdjacentHTML('beforeend', `
+    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${i*50}">
+      <div class="card-km h-100 overflow-hidden">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/${v.yt}" title="${v.judul}" allowfullscreen></iframe>
+        </div>
+        <div class="p-3"><h6 class="fw-bold mb-0">${v.judul}</h6></div>
+      </div>
+    </div>`);
+});
+
+/* ================= CHART.JS ================= */
+const ctx = document.getElementById('weeklyChart');
+new Chart(ctx, {
+  type:'line',
+  data:{
+    labels:['Sen','Sel','Rab','Kam','Jum','Sab','Min'],
+    datasets:[{
+      label:'Aktivitas Siswa',
+      data:[40,55,48,70,65,30,20],
+      borderColor:'#006633',
+      backgroundColor:'rgba(0,102,51,0.12)',
+      tension:.4, fill:true, pointBackgroundColor:'#D4AF37'
+    }]
+  },
+  options:{ plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+});
+
+/* ================= SWEETALERT HELPERS ================= */
+function featureAlert(name){
+  Swal.fire({
+    icon:'info',
+    title: name,
+    text: 'Fitur ini akan terhubung ke backend melalui API.',
+    confirmButtonColor:'#006633'
+  });
+}
+function menuClick(name){ featureAlert(name); }
+
+/* ================= LOGIN SIMULATION ================= */
+let currentRole = 'admin';
+function selectRole(role){
+  currentRole = role;
+  document.querySelectorAll('.role-card').forEach(c=>c.classList.remove('active-role'));
+  document.querySelector(`.role-card[data-role="${role}"]`).classList.add('active-role');
+  document.getElementById('formAdminGuru').classList.toggle('d-none', role==='siswa');
+  document.getElementById('formSiswa').classList.toggle('d-none', role!=='siswa');
+}
+
+function handleLogin(){
+  if(currentRole==='siswa'){
+    const nama = document.getElementById('namaSiswaInput').value.trim();
+    const kelas = document.getElementById('kelasSiswaInput').value;
+    if(!nama){ return Swal.fire({icon:'warning', title:'Lengkapi Data', text:'Nama wajib diisi.'}); }
+    loginSuccess('siswa', {nama, kelas});
+  } else {
+    const username = document.getElementById('usernameInput').value.trim();
+    const password = document.getElementById('passwordInput').value.trim();
+    if(!username || !password){ return Swal.fire({icon:'warning', title:'Lengkapi Data', text:'Username dan password wajib diisi.'}); }
+    loginSuccess(currentRole, {username});
+  }
+}
+
+function loginSuccess(role, data){
+  bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+  Swal.fire({
+    icon:'success',
+    title:'Login Berhasil',
+    text:`Selamat datang, ${data.nama || data.username}! Mengarahkan ke Dashboard ${capitalize(role)}...`,
+    confirmButtonColor:'#006633',
+    timer:1800,
+    showConfirmButton:false
+  }).then(()=> showDashboard(role, data));
+}
+
+function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+/* ================= DASHBOARD RENDER ================= */
+const sidebarMenus = {
+  admin: [
+    {icon:'bi-speedometer2', label:'Dashboard'},
+    {icon:'bi-cloud-upload-fill', label:'Upload Materi'},
+    {icon:'bi-file-earmark-arrow-up-fill', label:'Upload LKPD'},
+    {icon:'bi-camera-video-fill', label:'Upload Video'},
+    {icon:'bi-clipboard2-data-fill', label:'Kelola Asesmen'},
+    {icon:'bi-people-fill', label:'Kelola User'}
+  ],
+  guru: [
+    {icon:'bi-speedometer2', label:'Dashboard'},
+    {icon:'bi-cloud-upload-fill', label:'Upload Materi'},
+    {icon:'bi-file-earmark-arrow-up-fill', label:'Upload LKPD'},
+    {icon:'bi-camera-video-fill', label:'Upload Video'},
+    {icon:'bi-journal-richtext', label:'Jurnal Mengajar'}
+  ],
+  siswa: [
+    {icon:'bi-speedometer2', label:'Dashboard'},
+    {icon:'bi-journal-bookmark-fill', label:'Materi'},
+    {icon:'bi-file-earmark-ruled-fill', label:'LKPD'},
+    {icon:'bi-clipboard2-check-fill', label:'Asesmen'},
+    {icon:'bi-camera-reels-fill', label:'Video'}
+  ]
+};
+
+function showDashboard(role, data){
+  document.getElementById('publicSite').style.display = 'none';
+  document.querySelector('.navbar-km').style.display = 'none';
+  document.getElementById('dashboardWrapper').style.display = 'block';
+
+  const menu = sidebarMenus[role];
+  const sidebarMenu = document.getElementById('sidebarMenu');
+  sidebarMenu.innerHTML = `<li class="px-4 mb-3 mt-2"><span class="badge" style="background:var(--accent);color:#3a2c00;">${capitalize(role)}</span></li>` +
+    menu.map((m,i)=>`<li class="nav-item"><a href="#" class="nav-link ${i===0?'active':''}" onclick="renderDashboardBody('${role}','${m.label}', this); return false;"><i class="bi ${m.icon} me-2"></i>${m.label}</a></li>`).join('');
+
+  renderDashboardBody(role, menu[0].label, null, data);
+  window.scrollTo(0,0);
+}
+
+function renderDashboardBody(role, label, el, data){
+  if(el){
+    document.querySelectorAll('#sidebarMenu .nav-link').forEach(l=>l.classList.remove('active'));
+    el.classList.add('active');
+  }
+  const body = document.getElementById('dashboardBody');
+
+  if(label === 'Dashboard'){
+    const namaUser = (window.__kmUser && window.__kmUser.nama) || (window.__kmUser && window.__kmUser.username) || 'Pengguna';
+    body.innerHTML = `
+      <h3 class="fw-bold mb-1">Selamat datang, ${namaUser} 👋</h3>
+      <p class="opacity-75 mb-4">Dashboard ${capitalize(role)} — KAMILEARNING</p>
+      <div class="row g-4">
+        <div class="col-md-3 col-6"><div class="card-km stat-card animate__animated animate__fadeInUp"><div class="stat-icon"><i class="bi bi-journal-text"></i></div><div class="stat-number">120</div><div class="stat-label">Materi</div></div></div>
+        <div class="col-md-3 col-6"><div class="card-km stat-card animate__animated animate__fadeInUp"><div class="stat-icon"><i class="bi bi-file-earmark-text"></i></div><div class="stat-number">80</div><div class="stat-label">LKPD</div></div></div>
+        <div class="col-md-3 col-6"><div class="card-km stat-card animate__animated animate__fadeInUp"><div class="stat-icon"><i class="bi bi-clipboard-check"></i></div><div class="stat-number">45</div><div class="stat-label">Asesmen</div></div></div>
+        <div class="col-md-3 col-6"><div class="card-km stat-card animate__animated animate__fadeInUp"><div class="stat-icon"><i class="bi bi-play-btn"></i></div><div class="stat-number">60</div><div class="stat-label">Video</div></div></div>
+      </div>
+      <div class="card-km p-4 mt-4">
+        <h6 class="fw-bold mb-3">Progres Belajar</h6>
+        <canvas id="dashChart" height="90"></canvas>
+      </div>`;
+    setTimeout(()=>{
+      const c = document.getElementById('dashChart');
+      if(c) new Chart(c, {
+        type:'bar',
+        data:{labels:['Fikih','Akidah Akhlak','SKI'], datasets:[{label:'Capaian (%)', data:[78,85,69], backgroundColor:['#006633','#009966','#D4AF37'], borderRadius:8}]},
+        options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, max:100}}}
+      });
+    }, 50);
+    return;
+  }
+
+  if(label.startsWith('Upload') || ['Kelola Asesmen','Kelola User','Jurnal Mengajar'].includes(label)){
+    body.innerHTML = `
+      <h3 class="fw-bold mb-3">${label}</h3>
+      <div class="card-km p-5 text-center animate__animated animate__fadeIn">
+        <i class="bi bi-cloud-arrow-up display-4 text-primary-km mb-3"></i>
+        <p class="opacity-75 mb-3">Fitur "${label}" akan terhubung ke backend melalui API.</p>
+        <button class="btn btn-km-primary mx-auto" onclick="featureAlert('${label}')">Coba Fitur</button>
+      </div>`;
+    return;
+  }
+
+  // Siswa: Materi / LKPD / Asesmen / Video — read only, no upload
+  body.innerHTML = `
+    <h3 class="fw-bold mb-3">${label}</h3>
+    <div class="row g-3">
+      ${[1,2,3,4].map(n=>`
+        <div class="col-md-6">
+          <div class="card-km p-3 d-flex flex-row align-items-center gap-3 animate__animated animate__fadeInUp">
+            <div class="stat-icon" style="margin:0;"><i class="bi bi-file-earmark-text"></i></div>
+            <div class="flex-grow-1">
+              <h6 class="mb-0 fw-semibold">${label} ${n}</h6>
+              <small class="opacity-75">Mapel: Fikih / Akidah Akhlak / SKI</small>
+            </div>
+            <button class="btn btn-km-outline btn-sm" onclick="featureAlert('${label} ${n}')">Buka</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function logoutUser(){
+  Swal.fire({
+    icon:'question', title:'Keluar?', text:'Apakah Anda yakin ingin logout?',
+    showCancelButton:true, confirmButtonText:'Ya, Logout', cancelButtonText:'Batal', confirmButtonColor:'#006633'
+  }).then(res=>{
+    if(res.isConfirmed){
+      document.getElementById('dashboardWrapper').style.display = 'none';
+      document.getElementById('publicSite').style.display = 'block';
+      document.querySelector('.navbar-km').style.display = 'flex';
+      window.scrollTo(0,0);
+      Swal.fire({icon:'success', title:'Berhasil Logout', timer:1200, showConfirmButton:false});
+    }
+  });
+}
+
+/* store logged-in user for greeting */
+const originalLoginSuccess = loginSuccess;
+loginSuccess = function(role, data){
+  window.__kmUser = data;
+  originalLoginSuccess(role, data);
+};
+</script>
+</body>
+</html>
